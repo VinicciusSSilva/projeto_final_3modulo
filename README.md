@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Sistema de Controle de Estoque
 
 Projeto final de Desenvolvimento de Sistemas (3º módulo) do curso Técnico em Desenvolvimento de Sistemas, SENAI Bahia: sistema web de controle de estoque com **Spring Boot, Spring Data JPA, Spring Security e MySQL**, com interface em HTML, CSS e JavaScript.
@@ -118,7 +117,3 @@ Passo a passo completo e solução de problemas: [`docs/INSTRUCOES_DE_EXECUCAO.m
 ## Limitações conhecidas
 
 Proteção CSRF desativada (para simplificar as páginas estáticas), cadastro de usuários aberto, perfil único de acesso e listagens sem paginação. Os detalhes e as melhorias propostas estão em `docs/DOCUMENTACAO_DO_TRABALHO.md`.
-=======
-# projeto_final_3modulo
-Projeto final da matéria de Desenvolvimento de sistemas 
->>>>>>> 25c5ffbe1d97c589355aaa8d3a3d80585828e9cf
