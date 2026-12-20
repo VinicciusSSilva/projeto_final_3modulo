@@ -1,0 +1,184 @@
+/* Estilo compartilhado por todas as telas */
+:root {
+    --cor-principal: #1f6feb;
+    --cor-principal-escura: #1858bb;
+    --cor-fundo: #f3f5f9;
+    --cor-card: #ffffff;
+    --cor-texto: #1c2430;
+    --cor-suave: #6b7686;
+    --cor-erro: #b42318;
+    --cor-erro-fundo: #fdecea;
+    --cor-ok: #067647;
+    --cor-ok-fundo: #e7f6ee;
+    --cor-borda: #d8dee8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* ===== Login e cadastro (card centralizado) ===== */
+.tela-centro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--cor-card);
+    border-radius: 12px;
+    padding: 32px 28px;
+    box-shadow: 0 6px 24px rgba(20, 30, 50, 0.1);
+}
+
+.card h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.card .subtitulo { margin: 0 0 20px; color: var(--cor-suave); font-size: 0.95rem; }
+
+label { display: block; margin: 14px 0 6px; font-size: 0.9rem; font-weight: 600; }
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+input:focus { outline: 2px solid var(--cor-principal); border-color: transparent; }
+
+button, .botao {
+    display: inline-block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cor-principal);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .botao:hover { background: var(--cor-principal-escura); }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.rodape-card { margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--cor-suave); }
+.rodape-card a { color: var(--cor-principal); text-decoration: none; font-weight: 600; }
+
+/* ===== Mensagens de sucesso e erro ===== */
+.mensagem { display: none; margin-bottom: 14px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
+.mensagem.erro { display: block; background: var(--cor-erro-fundo); color: var(--cor-erro); }
+.mensagem.ok { display: block; background: var(--cor-ok-fundo); color: var(--cor-ok); }
+
+/* ===== Página principal ===== */
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+}
+.topo h1 { margin: 0; font-size: 1.2rem; }
+.topo .usuario { display: flex; align-items: center; gap: 14px; color: var(--cor-suave); }
+.topo form { margin: 0; }
+.topo button { width: auto; margin: 0; padding: 7px 14px; font-size: 0.9rem; }
+
+.conteudo { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+.conteudo h2 { margin-top: 0; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.menu .item {
+    padding: 22px 18px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+}
+.menu .item small { display: block; margin-top: 6px; font-weight: 400; color: var(--cor-suave); }
+.menu .item.desativado { opacity: 0.55; cursor: not-allowed; }
+
+/* ===== Telas internas (categorias, produtos, movimentações, histórico) ===== */
+.topo { flex-wrap: wrap; gap: 10px; }
+.navegacao { display: flex; flex-wrap: wrap; gap: 6px; }
+.navegacao a {
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--cor-suave);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+.navegacao a:hover { background: var(--cor-fundo); color: var(--cor-texto); }
+.navegacao a.ativo { background: var(--cor-principal); color: #fff; }
+
+.conteudo.largo { max-width: 1100px; }
+
+/* Caixa branca que agrupa formulário ou tabela */
+.painel {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+.painel h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.painel .dica { margin: 0 0 8px; color: var(--cor-suave); font-size: 0.88rem; }
+
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 1rem;
+}
+select:focus { outline: 2px solid var(--cor-principal); border-color: transparent; }
+input:disabled { background: var(--cor-fundo); color: var(--cor-suave); }
+
+.linha-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 14px; }
+
+.acoes-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.acoes-form button { width: auto; min-width: 120px; }
+
+.botao-sec { background: #e8ecf3; color: var(--cor-texto); }
+.botao-sec:hover { background: #d8dee8; }
+.botao-perigo { background: var(--cor-erro); }
+.botao-perigo:hover { background: #8f1c12; }
+
+/* Barra de pesquisa acima da tabela */
+.barra-busca { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 14px; }
+.barra-busca > div { flex: 1; min-width: 200px; }
+.barra-busca label { margin-top: 0; }
+.barra-busca button { width: auto; margin: 0; }
+
+/* Tabelas */
+.tabela-area { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--cor-borda); }
+th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cor-suave); }
+td.numero, th.numero { text-align: right; }
+td.vazio { padding: 24px; text-align: center; color: var(--cor-suave); }
+td.acoes { white-space: nowrap; text-align: right; }
+td.acoes button { width: auto; margin: 0 0 0 6px; padding: 6px 10px; font-size: 0.85rem; }
+.baixo { color: var(--cor-erro); font-weight: 700; }
+
+.etiqueta { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.etiqueta.entrada { background: var(--cor-ok-fundo); color: var(--cor-ok); }
+.etiqueta.saida { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+
+.info-estoque { margin: 8px 0 0; font-size: 0.9rem; color: var(--cor-suave); }
+
+[hidden] { display: none !important; }
